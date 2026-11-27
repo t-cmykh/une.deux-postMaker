@@ -1,0 +1,9 @@
+{
+  "taille_m": 3.0,
+  "resolution": 4096,
+  "mm_par_pixel": 0.732421875,
+  "hauteur_min_m": -0.02659512870013714,
+  "hauteur_max_m": 0.07704895734786987,
+  "echelle_displacement_m": 0.10364408604800701,
+  "niveau_milieu": 0.2566005424353736
+}
