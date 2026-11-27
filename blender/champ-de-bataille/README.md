@@ -1,39 +1,54 @@
-# Champ de bataille médiéval — boue et neige (Blender)
+# Sol de champ de bataille médiéval — boue piétinée et neige fondante
 
-Scène entièrement procédurale (aucune texture externe), générée par
-`champ_bataille.py` avec Blender 5.2 LTS.
+Asset de surface façon scan (type Megascans), 100 % procédural, sans aucun accessoire.
+Généré par `sol_bataille_asset.py` (Blender 5.2 LTS).
 
-## Fichiers
+- Dalle de **3 × 3 m**, **raccordable sans couture** (voir `apercu_raccord_2x2.jpg`)
+- Cartes **4096 × 4096** → **0,73 mm par pixel**
 
-- `champ_bataille.blend` : la scène prête à ouvrir dans Blender (Cycles).
-- `rendu_large.png` / `rendu_rapproche.png` : rendus 1920×1080 des deux caméras.
-- `champ_bataille.py` : le script qui reconstruit tout (pour modifier la
-  graine, la densité d'empreintes, la quantité de neige, etc.).
+## Cartes (`maps/`)
+
+| Fichier | Contenu | Espace colorimétrique |
+|---|---|---|
+| `Sol_Bataille_4K_Albedo.jpg` | couleur | sRGB |
+| `Sol_Bataille_4K_Height.png` | hauteur 16 bits | Non-Color |
+| `Sol_Bataille_4K_Normal.png` | normal map OpenGL (+Y, Blender/Unity) | Non-Color |
+| `Sol_Bataille_4K_Roughness.jpg` | rugosité | Non-Color |
+| `Sol_Bataille_4K_AO.jpg` | occlusion ambiante | Non-Color |
+| `Sol_Bataille_4K_Mask.png` | R = neige, G = eau, B = glace | Non-Color |
+
+**Displacement** : échelle **0,1036 m**, niveau milieu **0,2566** (le 0 du sol).
+Les valeurs exactes sont dans `Sol_Bataille_4K_infos.json`.
+Pour Unreal ou d'autres moteurs en DirectX, inverser le canal vert de la normal map.
+
+## Ce qu'il contient
+
+- **Boue** : relief retourné et piétiné, mottes arrachées, miettes de terre, traînées de glissement,
+  argile claire sur les crêtes sèches, boue sombre et luisante dans les creux.
+- **Empreintes** :
+  - bottes médiévales sans talon (semelle souple, plis du cuir, bourrelet de boue chassée,
+    lèvre arrachée devant la pointe, appui variable sur le talon ou la pointe) ;
+  - sabots ferrés (rainure du fer, étampures, fourchette), dont une glissade ;
+  - empreintes anciennes adoucies et empreintes fraîches.
+- **14 000 cailloux** (silex, grès, basalte, calcaire) en partie enfoncés, avec une pellicule de boue.
+- **Débris végétaux** : 2 600 brins de paille, des brindilles, des feuilles pourries trouées.
+- **Neige fondante** : plaques à bords grenus et effondrés, neige granuleuse, éclaboussures de boue,
+  neige tassée et grise dans les empreintes.
+- **Eau et glace** : eau stagnante boueuse dans les creux, glace givrée et craquelée, auréoles humides.
+
+## Scène Blender
+
+`sol_bataille.blend` contient :
+- la dalle répétée 3 × 3, avec displacement réelle en subdivision adaptative (Cycles) ;
+- un éclairage d'hiver couvert ;
+- trois caméras : vue de dessus, trois-quarts, macro.
+
+Les cartes sont liées en chemins relatifs : il faut garder le dossier `maps/` à côté du `.blend`.
 
 ## Régénérer
 
 ```bash
-blender -b -P champ_bataille.py                 # scène complète + rendus
-blender -b -P champ_bataille.py -- --preview    # aperçu rapide basse résolution
-blender -b -P champ_bataille.py -- --no-render  # juste le .blend
+blender -b -P sol_bataille_asset.py -- --res 4096               # cartes + scène + rendus
+blender -b -P sol_bataille_asset.py -- --res 1024 --preview     # aperçu rapide
+blender -b -P sol_bataille_asset.py -- --res 8192 --maps-only   # cartes 8K seules (~0,37 mm/px)
 ```
-
-## Contenu
-
-**Terrain** : 30 × 30 m, maillage 1201 × 1201 (un sommet tous les 2,5 cm, ~1,4 M de sommets).
-- relief ondulé (fBm avec distorsion de domaine), mottes, boue retournée à arêtes vives là où le sol a été piétiné ;
-- deux paires d'ornières de charrette avec bourrelets latéraux et milieu creusé par les chevaux ;
-- 5 zones de mêlée en cuvette ;
-- ~3 700 empreintes de bottes (colonnes en marche + piétinement chaotique) et ~370 empreintes de sabots, avec fond irrégulier et rebords de boue repoussée ;
-- couche de neige lissée sur les zones peu piétinées et les crêtes, neige tassée et souillée dans les empreintes ;
-- flaques à surface plane qui remplissent ornières et empreintes, dont certaines gelées (glace givrée et craquelée).
-
-**Matériau du sol** piloté par des attributs du maillage (`snow`, `wet`, `puddle`, `traffic`, `prints`) :
-boue (terre sombre / argile claire, gravillons, brins de paille, humidité qui assombrit et fait briller),
-eau, glace, neige (subsurface, scintillement, neige fondue et sale sur les bords).
-
-**Accessoires** : ~45 flèches d'une même volée (plantées ou brisées) et flèches couchées, épée fichée à la lisière de la neige,
-lance brisée, deux boucliers ronds peints (peinture écaillée, umbo, rivets, entailles), chapeau de fer rouillé et cabossé,
-roue de charrette brisée, planches, ~140 pierres, ~650 touffes d'herbe morte.
-
-**Ambiance** : ciel d'hiver couvert, soleil bas rasant, brume volumétrique légère.
