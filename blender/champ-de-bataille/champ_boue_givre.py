@@ -174,7 +174,7 @@ def fields(X, Y):
         del px, py, t, d, along, ww, patch
     raw = np.maximum(track, trail)
     edge = fbm(X, Y, 1.6, 4, 17) * 0.3 + fbm(X, Y, 9.0, 3, 19) * 0.2
-    M = sstep(0.42, 0.52, raw + edge)
+    M = sstep(0.28, 0.72, raw + edge)          # transition large : boue et sol gelé se mélangent
     P = M * sstep(0.12, 0.3, fbm(X, Y, 0.7, 3, 23) + 0.25 * trail) * sstep(0.3, 0.65, trail)
     rut = np.zeros(X.shape, F32)
     for s in (-0.62, 0.62):
@@ -457,8 +457,12 @@ def gen_surface(name, x0, x1, y0, y1, px, detail):
     cav = np.clip((blur(H, 0.006 / px) - H) / 0.003, 0, 1)
     cov_n = fbm(X, Y, 2.0, 4, 131) * 0.25
     gr = fbm(X, Y, 420 if px < 0.003 else 120, 2, 141)
-    frost_amt = (1 - MUD) * sstep(-0.3, 0.3, 0.15 + cov_n * 1.8 - cav * 1.4 + np.clip((H - blur(H, 0.01 / px)) / 0.002, -1, 1) * 0.35)
-    frost_amt += MUD * sstep(0.35, 0.8, tops) * 0.6 * (1 - WET)
+    # zone de givre : dégradé irrégulier (îlots de givre sur la boue, terre qui perce dans le givre)
+    breakup = fbm(X, Y, 3.0, 4, 133) * 0.45 + fbm(X, Y, 22.0, 3, 135) * 0.25
+    fz = sstep(0.05, 0.95, (1 - MUD) + breakup)
+    frost_amt = fz * sstep(-0.3, 0.3, 0.15 + cov_n * 1.8 - cav * 1.4 + np.clip((H - blur(H, 0.01 / px)) / 0.002, -1, 1) * 0.35)
+    del breakup
+    frost_amt += (1 - fz) * sstep(0.35, 0.8, tops) * 0.6 * (1 - WET)
     frost_amt = np.clip(frost_amt * sstep(-0.25, 0.35, gr + 0.15), 0, 1) * (1 - STONE * 0.7)
     frost_col = lerp(np.array([0.42, 0.45, 0.49], F32), np.array([0.76, 0.78, 0.82], F32), (gr * 0.5 + 0.5)[..., None])
     ALB = lerp(ALB, frost_col, frost_amt[..., None])
