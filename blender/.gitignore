@@ -1,2 +1,5 @@
 *.blend1
 champ-de-bataille/champ_givre.blend
+champ-de-bataille/textures_champ*/
+champ-de-bataille/champ_boue_givre*.blend
+*_preview.png
