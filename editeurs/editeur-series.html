@@ -281,6 +281,16 @@ Je ne conclus pas, je documente.</textarea>
       <div class="hint">Portraits : fond encre semi-transparent derrière le corps de texte · saturation du média (0 = N&B)</div>
     </div>
 
+    <div id="field_avent" style="display:none">
+      <div class="field">
+        <label>Jour (= numéro du joueur)</label>
+        <input id="f_aventDay" type="number" min="1" max="31" value="3">
+      </div>
+      <div class="range-row"><label>Voile hors chiffre</label><input id="r_aventVeil" type="range" min="20" max="90" value="62"><span class="val" id="v_aventVeil">62</span></div>
+      <div class="range-row"><label>Saturation</label><input id="r_aventSat" type="range" min="0" max="100" value="0"><span class="val" id="v_aventSat">0</span></div>
+      <div class="hint">Calendrier de l'avent · template COVER : le chiffre géant laisse la photo en pleine lumière, tout le reste est assombri par le voile. Titre = nom du joueur (mot-clé = nom de famille, en crème plein ; les autres mots en crème atténué). Saturation 0 = N&amp;B studio.</div>
+    </div>
+
     <div class="field" id="field_kwpad" style="display:none">
       <div class="range-row"><label>Taille encadré mot-clé</label><input id="r_kwpad" type="range" min="0" max="60" value="10"><span class="val" id="v_kwpad">10</span></div>
       <div class="hint">Mot-clé du titre sur carré crème ajustable, texte dans la couleur de la série.</div>
@@ -404,6 +414,13 @@ const SERIES = {
   portraits:{ name:'Portraits', label:'PORTRAITS', num:'', sig:C.creme, swatch:C.encre,
     photo:'studio', vertical:true, desc:'Visages · reel',
     legend:'Format reel dédié · N&B studio · monogramme seul · titre vertical.' },
+  /* série spéciale décembre (ajoutée le 2 décembre 2026) : un joueur par
+     jour, qui a porté le numéro du jour. Cover = piste D « chiffre-fenêtre »
+     (cf. drawAventWindow/drawAventCover). Pas de teinte propre : crème sur
+     encre comme Portraits (mêmes cas particuliers CTA/citation/mot-clé). */
+  avent:{ name:"Calendrier de l'avent", label:"CALENDRIER DE L'AVENT", num:'', sig:C.creme, swatch:C.creme,
+    photo:'studio', avent:true, desc:'Un numéro, un joueur · 3:4',
+    legend:"Spécial décembre · un joueur par jour, qui a porté le numéro du jour. Cover : chiffre géant qui laisse la photo en pleine lumière, le reste voilé · N&B studio · label vertical comme Portraits · format 3:4." },
   arretdejeu:{ name:"L'arrêt de jeu", label:"L'ARRÊT DE JEU", num:'N°1', sig:C.rouille, swatch:C.rouille,
     photo:'enquete', desc:'Enquête & hypothèse · carrousel', sigTextColor:C.creme,
     legend:"Même template cover · signature rouille · virage sépia enquête + légère surimpression dossier sur le média. Répond à une question foot par l'hypothèse (« pourquoi les Bleus ne rejouent plus en rouge ? »)." }
@@ -430,6 +447,10 @@ const state = {
   quoteAuthor:'', caption:"L'ANALYSE",
   bodyBoxOpacity:0,
   satPortrait:0,
+  /* Calendrier de l'avent : jour = numéro affiché (par défaut le jour du
+     mois en décembre, sinon 1), voile en % hors du chiffre */
+  aventDay:(new Date().getMonth()===11 ? Math.min(24,new Date().getDate()) : 1),
+  aventVeil:62,
   kwPad:10,
   friseYear:'', friseCaption:'', friseDotX:0.5, friseHeaderOn:true,
   titleSizeManual:null,
@@ -444,7 +465,7 @@ const state = {
 
 const RATIOS = {'3:4':[1080,1440], '4:5':[1080,1350], '9:16':[1080,1920], '1:1':[1080,1080]};
 const RAT_BY_SERIE = { cejourla:['9:16'], retro:['9:16','3:4'], oublies:['3:4'],
-  portraits:['3:4'], arretdejeu:['3:4'] };
+  portraits:['3:4'], arretdejeu:['3:4'], avent:['3:4'] };
 
 const cv=document.getElementById('cv'), ctx=cv.getContext('2d');
 function mediaW(m){return m.videoWidth||m.naturalWidth||m.width;}
@@ -511,6 +532,8 @@ function selectSerie(key){
   document.getElementById('f_tag').value=defaultTag(key);
   /* champ fond corps : uniquement Portraits */
   document.getElementById('field_bodybox').style.display = (key==='portraits')?'block':'none';
+  /* jour + voile + saturation : uniquement Calendrier de l'avent */
+  document.getElementById('field_avent').style.display = (key==='avent')?'block':'none';
   /* toggles swipe + pagination : Les oubliés et L'arrêt de jeu */
   document.getElementById('field_footer_toggles').style.display = (key==='arretdejeu'||key==='oublies')?'block':'none';
   /* toggle filtre rouille (photo) : uniquement L'arrêt de jeu */
@@ -722,6 +745,13 @@ const rbb=document.getElementById('r_bodybox');
 rbb.oninput=()=>{state.bodyBoxOpacity=+rbb.value;document.getElementById('v_bodybox').textContent=rbb.value;draw();};
 const rsat=document.getElementById('r_sat');
 rsat.oninput=()=>{state.satPortrait=+rsat.value;document.getElementById('v_sat').textContent=rsat.value;draw();};
+const fad=document.getElementById('f_aventDay'); fad.value=state.aventDay;
+fad.oninput=()=>{ const n=parseInt(fad.value,10); state.aventDay=isNaN(n)?1:Math.max(1,Math.min(99,n)); draw(); };
+const rav=document.getElementById('r_aventVeil');
+rav.oninput=()=>{state.aventVeil=+rav.value;document.getElementById('v_aventVeil').textContent=rav.value;draw();};
+const ras=document.getElementById('r_aventSat');
+ras.oninput=()=>{state.satPortrait=+ras.value;document.getElementById('v_aventSat').textContent=ras.value;
+  rsat.value=ras.value; document.getElementById('v_sat').textContent=ras.value; draw();};
 const rkw=document.getElementById('r_kwpad');
 rkw.oninput=()=>{state.kwPad=+rkw.value;document.getElementById('v_kwpad').textContent=rkw.value;draw();};
 
@@ -1062,7 +1092,7 @@ function drawWordLine(g,words,x,y,baseIndex,merge){
   const ref=g.measureText('M');
   const asc=ref.actualBoundingBoxAscent||0;
   const desc=ref.actualBoundingBoxDescent||0;
-  const portraitKw=(state.serie==='portraits');
+  const portraitKw=(state.serie==='portraits'||state.serie==='avent');
 
   /* accent par POSITION (state.greenWordIndices, rempli par le mode batch —
      chaque occurrence d'un mot est indépendante, "le" répété ne s'encadre
@@ -1236,8 +1266,13 @@ function draw(){
     g.fillStyle=lg; g.fillRect(0,0,W,H);
   }
 
-  /* 2. dégradé encre montant (lisibilité bas) — identique post.html */
-  const start=H*0.42,end=H*0.80,a=state.dark;
+  /* 1bis. Calendrier de l'avent (cover) : voile partout SAUF dans le chiffre */
+  const aventCover=(s.avent===true && state.template==='cover');
+  if(aventCover) drawAventWindow(g,W,H);
+
+  /* 2. dégradé encre montant (lisibilité bas) — identique post.html
+     (démarre plus bas sur la cover avent pour ne pas éteindre le chiffre) */
+  const start=aventCover?H*0.55:H*0.42, end=aventCover?H*0.86:H*0.80, a=state.dark;
   const grad=g.createLinearGradient(0,start,0,end);
   grad.addColorStop(0,'rgba(44,40,35,0)'); grad.addColorStop(1,'rgba(44,40,35,'+a+')');
   g.fillStyle=grad; g.fillRect(0,start,W,end-start);
@@ -1272,7 +1307,7 @@ function draw(){
   g.fillStyle=C.line; g.fillRect(M, 168+safeTop(), W-M-MR, 4);
 
   // ===== TAG SÉRIE : nom de série sur fond coloré =====
-  if(!portrait){
+  if(!portrait && !aventCover){
     const tagY=200+safeTop(), tagH=58;
     g.font="32px 'Saira Condensed'"; g.textBaseline='middle';
     const nameTxt=s.label.toUpperCase();
@@ -1285,6 +1320,12 @@ function draw(){
 
   /* ancrage bas (identique post.html) */
   const footY=H-60-safeBottom(), ruleY=footY-58;
+
+  if(aventCover){
+    drawAventCover(g,W,H,M,footY,s);
+    if(state.safeOn) drawSafeGuides(W,H);
+    return;
+  }
 
   if(portrait){
     drawPortraitCover(g,W,H,M,footY,s); 
@@ -1489,6 +1530,85 @@ function drawPortraitCover(g,W,H,M,footY,s){
   g.fillText('REEL · PORTRAIT',baseX,footY+34);
 }
 
+/* ===== cover Calendrier de l'avent — piste D « chiffre-fenêtre » =====
+   Le numéro du jour, en Anton géant, est découpé dans un voile noir posé sur
+   toute la photo : la photo reste en pleine lumière DANS le chiffre et est
+   assombrie partout ailleurs. Liseré crème très léger pour détacher le
+   chiffre. Placement : centré, haut du chiffre juste sous le header, bas qui
+   passe sous le nom du joueur. */
+function aventNumberLayout(g,W,H){
+  const txt=String(state.aventDay);
+  g.font="100px 'Anton'";
+  const m=g.measureText(txt);
+  const asc100=m.actualBoundingBoxAscent||72, w100=m.width||1;
+  const topY=232, targetH=H*0.70, maxW=W-100;
+  const size=Math.max(200,Math.min(targetH/asc100*100, maxW/w100*100));
+  return {txt, size, baseY:topY+asc100*size/100};
+}
+function drawAventWindow(g,W,H){
+  const L=aventNumberLayout(g,W,H);
+  const off=document.createElement('canvas'); off.width=W; off.height=H;
+  const o=off.getContext('2d');
+  o.fillStyle='rgba(0,0,0,'+(state.aventVeil/100)+')'; o.fillRect(0,0,W,H);
+  o.globalCompositeOperation='destination-out';
+  o.font=L.size+"px 'Anton'"; o.textAlign='center'; o.textBaseline='alphabetic';
+  o.fillStyle='#000'; o.fillText(L.txt,W/2,L.baseY);
+  g.drawImage(off,0,0);
+  g.save();
+  g.font=L.size+"px 'Anton'"; g.textAlign='center'; g.textBaseline='alphabetic';
+  g.strokeStyle='rgba(237,220,178,0.35)'; g.lineWidth=3;
+  g.strokeText(L.txt,W/2,L.baseY);
+  g.restore(); g.textAlign='left';
+}
+function drawAventCover(g,W,H,M,footY,s){
+  const day=state.aventDay;
+  /* label vertical série, bord gauche (comme Portraits) */
+  g.save(); g.translate(M-10,H*0.52); g.rotate(-Math.PI/2);
+  g.fillStyle=C.creme; g.font="34px 'Saira Condensed'"; g.textAlign='center'; g.textBaseline='middle';
+  g.fillText(s.label,0,0); g.restore();
+
+  const baseX=M+54, maxW=W-baseX-90;
+
+  /* mention bas */
+  g.fillStyle='rgba(237,220,178,0.6)'; g.font="26px 'Saira Condensed'"; g.textBaseline='middle'; g.textAlign='left';
+  g.fillText('JOUR '+String(day).padStart(2,'0')+' / 24 · UN NUMÉRO, UN JOUEUR',baseX,footY);
+
+  /* nom du joueur (titre) en Anton : mot-clé en crème plein, le reste en crème atténué */
+  const words=state.title.trim().split(/\s+/).filter(Boolean);
+  let tSize=120; g.font=tSize+"px 'Anton'";
+  const wrap=()=>{ const lines=[]; let cur=[]; words.forEach(w=>{ const t=cur.concat([w]).join(' ').toUpperCase();
+    if(g.measureText(t).width>maxW && cur.length){lines.push(cur);cur=[w];} else cur.push(w); }); if(cur.length)lines.push(cur); return lines; };
+  let lines=wrap();
+  while((lines.length>3||lines.some(l=>g.measureText(l.join(' ').toUpperCase()).width>maxW))&&tSize>52){ tSize-=6; g.font=tSize+"px 'Anton'"; lines=wrap(); }
+  let blockTop=footY-60;
+  if(lines.length){
+    const baselines=titleBaselinesFromBottom(g,lines,footY-60,tSize*0.94);
+    const anyAccent=words.some((w,i)=>isWordAccent(w,i));
+    g.font=tSize+"px 'Anton'"; g.textAlign='left'; g.textBaseline='alphabetic';
+    const space=g.measureText(' ').width;
+    let idx=0;
+    lines.forEach((lw,li)=>{
+      let x=baseX;
+      lw.forEach(w=>{
+        const up=w.toUpperCase();
+        g.fillStyle=(!anyAccent||isWordAccent(w,idx))?C.creme:C.soustitre;
+        g.fillText(up,x,baselines[li]); x+=g.measureText(up).width+space; idx++;
+      });
+    });
+    const asc=g.measureText('M').actualBoundingBoxAscent||tSize*0.85;
+    blockTop=baselines[0]-asc;
+  }
+
+  /* tag date, au-dessus du nom */
+  const tagH=58, tagY=blockTop-28-tagH;
+  g.font="32px 'Saira Condensed'"; g.textBaseline='middle';
+  const tagTxt=day+' DÉCEMBRE';
+  const tagW=g.measureText(tagTxt).width+30;
+  g.fillStyle=s.sig; g.fillRect(baseX,tagY,tagW,tagH);
+  g.fillStyle=C.encre; g.fillText(tagTxt,baseX+15,tagY+tagH/2+1);
+  g.textBaseline='alphabetic';
+}
+
 /* ===== TEMPLATE CTA ENREGISTRE — repris de drawS(post.html), couleur = série ===== */
 function drawCTA(W,H,s){
   const g=ctx;
@@ -1527,7 +1647,7 @@ function drawCTA(W,H,s){
   g.font="34px 'Saira Condensed'"; g.textAlign='center'; g.textBaseline='middle';
   const tagTxt=(state.btnlabel||'ENREGISTRE').toUpperCase();
   const tagW=g.measureText(tagTxt).width+48, tagH=66, tagY=iconY+bh/2+40;
-  if(state.serie==='portraits'){ g.fillStyle=C.encre; g.fillRect(cx-tagW/2,tagY,tagW,tagH); g.fillStyle=C.creme; }
+  if(state.serie==='portraits'||state.serie==='avent'){ g.fillStyle=C.encre; g.fillRect(cx-tagW/2,tagY,tagW,tagH); g.fillStyle=C.creme; }
   else { g.fillStyle=s.sig; g.fillRect(cx-tagW/2,tagY,tagW,tagH); g.fillStyle=s.sigTextColor||C.encre; }
   g.fillText(tagTxt,cx,tagY+tagH/2+1);
 
@@ -1576,7 +1696,7 @@ function drawCitation(W,H,s){
   /* accent couleur de la série sélectionnée (avant : vert « Les oubliés » figé
      pour toutes les séries) — Portraits n'a pas de teinte propre (sig = crème,
      confondu avec le fond) : il garde l'encre du reste de la citation */
-  const ACC = (state.serie==='portraits') ? C.encre : s.sig;
+  const ACC = (state.serie==='portraits'||state.serie==='avent') ? C.encre : s.sig;
 
   /* fond crème (désaturé de 25% pour L'arrêt de jeu) + stries sombres +
      trame de journal (L'arrêt de jeu uniquement) */
