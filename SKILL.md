@@ -355,7 +355,7 @@ disponibles pour les slides intérieures et les reels.
 | `btnlabel` | libellé du bouton (template CTA uniquement) |
 
 Format **verrouillé par série** : `cejourla`, `oublies`, `arretdejeu` → 3:4 ;
-`portraits` → 9:16 (titre vertical). `avent` (Calendrier de l'avent, spécial décembre : un joueur par jour, qui a porté le numéro du jour) → 3:4 ; son template `cover` affiche le numéro du jour en chiffre géant découpé dans un voile (photo en pleine lumière dans le chiffre, assombrie ailleurs), champs dédiés jour / voile / saturation ; le titre = nom du joueur, mot-clé = nom de famille. L'entrée `arretdejeu` de cet éditeur ne
+`portraits` → 9:16 (titre vertical). `avent` (Calendrier de l'avent, spécial décembre : un joueur par jour, qui a porté le numéro du jour) → 3:4 ; son template `cover` affiche le numéro du jour en chiffre géant découpé dans un voile (photo en pleine lumière dans le chiffre, assombrie ailleurs), photo toujours en couleur (jamais désaturée), champs dédiés jour / voile ; le titre = nom du joueur, mot-clé = nom de famille. L'entrée `arretdejeu` de cet éditeur ne
 sert plus au workflow par défaut de cette série depuis septembre 2026 (voir
 « Format spécifique — série L'arrêt de jeu » plus bas) — ne l'utiliser que
 sur demande explicite de Thomas pour un visuel ponctuel. Voir

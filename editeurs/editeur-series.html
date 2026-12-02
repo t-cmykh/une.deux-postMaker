@@ -287,8 +287,7 @@ Je ne conclus pas, je documente.</textarea>
         <input id="f_aventDay" type="number" min="1" max="31" value="3">
       </div>
       <div class="range-row"><label>Voile hors chiffre</label><input id="r_aventVeil" type="range" min="20" max="90" value="62"><span class="val" id="v_aventVeil">62</span></div>
-      <div class="range-row"><label>Saturation</label><input id="r_aventSat" type="range" min="0" max="100" value="0"><span class="val" id="v_aventSat">0</span></div>
-      <div class="hint">Calendrier de l'avent · template COVER : le chiffre géant laisse la photo en pleine lumière, tout le reste est assombri par le voile. Titre = nom du joueur (mot-clé = nom de famille, en crème plein ; les autres mots en crème atténué). Saturation 0 = N&amp;B studio.</div>
+      <div class="hint">Calendrier de l'avent · template COVER : le chiffre géant laisse la photo en pleine lumière, tout le reste est assombri par le voile. Titre = nom du joueur (mot-clé = nom de famille, en crème plein ; les autres mots en crème atténué). Photo en couleur, jamais désaturée.</div>
     </div>
 
     <div class="field" id="field_kwpad" style="display:none">
@@ -420,7 +419,7 @@ const SERIES = {
      encre comme Portraits (mêmes cas particuliers CTA/citation/mot-clé). */
   avent:{ name:"Calendrier de l'avent", label:"CALENDRIER DE L'AVENT", num:'', sig:C.creme, swatch:C.creme,
     photo:'studio', avent:true, desc:'Un numéro, un joueur · 3:4',
-    legend:"Spécial décembre · un joueur par jour, qui a porté le numéro du jour. Cover : chiffre géant qui laisse la photo en pleine lumière, le reste voilé · N&B studio · label vertical comme Portraits · format 3:4." },
+    legend:"Spécial décembre · un joueur par jour, qui a porté le numéro du jour. Cover : chiffre géant qui laisse la photo en pleine lumière, le reste voilé · photo en couleur (jamais désaturée), vignettage studio · label vertical comme Portraits · format 3:4." },
   arretdejeu:{ name:"L'arrêt de jeu", label:"L'ARRÊT DE JEU", num:'N°1', sig:C.rouille, swatch:C.rouille,
     photo:'enquete', desc:'Enquête & hypothèse · carrousel', sigTextColor:C.creme,
     legend:"Même template cover · signature rouille · virage sépia enquête + légère surimpression dossier sur le média. Répond à une question foot par l'hypothèse (« pourquoi les Bleus ne rejouent plus en rouge ? »)." }
@@ -749,9 +748,6 @@ const fad=document.getElementById('f_aventDay'); fad.value=state.aventDay;
 fad.oninput=()=>{ const n=parseInt(fad.value,10); state.aventDay=isNaN(n)?1:Math.max(1,Math.min(99,n)); draw(); };
 const rav=document.getElementById('r_aventVeil');
 rav.oninput=()=>{state.aventVeil=+rav.value;document.getElementById('v_aventVeil').textContent=rav.value;draw();};
-const ras=document.getElementById('r_aventSat');
-ras.oninput=()=>{state.satPortrait=+ras.value;document.getElementById('v_aventSat').textContent=ras.value;
-  rsat.value=ras.value; document.getElementById('v_sat').textContent=ras.value; draw();};
 const rkw=document.getElementById('r_kwpad');
 rkw.oninput=()=>{state.kwPad=+rkw.value;document.getElementById('v_kwpad').textContent=rkw.value;draw();};
 
@@ -1156,7 +1152,7 @@ function applyPhotoFilter(g,W,H,kind){
   if(kind==='sepia'){ g.fillStyle='rgba(120,90,40,0.14)'; g.fillRect(0,0,W,H); }
   else if(kind==='cold'){ g.save();g.globalCompositeOperation='saturation';g.fillStyle='hsl(0,0%,50%)';g.fillRect(0,0,W,H);g.restore();
     g.fillStyle='rgba(30,40,38,0.16)'; g.fillRect(0,0,W,H); }
-  else if(kind==='studio'){ const desat=1-(state.satPortrait||0)/100;
+  else if(kind==='studio'){ const desat=(state.serie==='avent')?0:1-(state.satPortrait||0)/100;
     if(desat>0){ g.save();g.globalCompositeOperation='saturation';g.globalAlpha=desat;g.fillStyle='hsl(0,0%,50%)';g.fillRect(0,0,W,H);g.restore(); }
     const r=g.createRadialGradient(W/2,H*0.42,W*0.2,W/2,H*0.5,W*0.85); r.addColorStop(0,'rgba(0,0,0,0)');r.addColorStop(1,'rgba(0,0,0,0.5)');
     g.fillStyle=r; g.fillRect(0,0,W,H); }
