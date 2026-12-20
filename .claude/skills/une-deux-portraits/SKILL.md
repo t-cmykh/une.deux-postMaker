@@ -157,6 +157,10 @@ planche Patrick Battiston, slug `6f086a30-4809-4479-b7df-28c7fa35f553`
 des images dans `assets/exemples/battiston/img/` (`srcNN.jpg` = photo de
 base, `genNN.jpg` = rendu validé) : c'est le rendu attendu (magazine papier
 vieilli, pliures, grain, couleurs passées, joueur fidèle à la photo).
+Le carrousel final de cet exemple (sortie de l'éditeur de séries) est dans
+`assets/exemples/battiston/apercu.jpg`, avec le `script.txt` et le
+`groupes.txt` qui l'ont produit : c'est la référence de format pour le §6
+(titres encadrés, slide 1 titre seul, CTA).
 
 1. Écrire `$W/board_slides.json` :
    `[{"title": "<titre slide>", "src": "$W/src/s01.jpg", "gen": "$W/gen/s01.png"}, …]`
