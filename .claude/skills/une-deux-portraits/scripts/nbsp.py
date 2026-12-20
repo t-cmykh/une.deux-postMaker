@@ -8,8 +8,11 @@ et les corps de texte (jamais sur les en-têtes « Slide N — » / « CTA — N
   - un mot court (1-2 lettres, ou les/une/des/aux/du) reste collé au mot suivant
     (« à Lyon », « le maillot », « en 2004 ») : pas de « le / garçon » en fin de ligne ;
   - les guillemets restent collés à leur contenu (« vomi ») ;
-  - dans le corps, les deux derniers mots d'une ligne restent ensemble
-    (pas de mot seul sur la dernière ligne d'un paragraphe).
+  - espace insécable avant « : », « ; », « ? » et « ! » quand une espace les
+    précède (« Spiegel : ») ;
+  - plus de règle « pas de mot seul en fin de paragraphe » (retirée le
+    20/12/2026) : elle renvoyait la ligne trop tôt au milieu d'une phrase,
+    ce que le Directeur refuse (skill §6, point 4).
 GROUPES.txt (optionnel) : une expression par ligne à garder sur une seule
 ligne (ex. « Trois hommes armés », « hors de la voiture », « Paris contre
 Châteauroux. »). Pour un titre, découper en groupes revient à choisir ses
@@ -31,8 +34,7 @@ def bind(t, body):
     t = re.sub(r"« ", "«" + N, t); t = re.sub(r" »", N + "»", t)
     t = re.sub(r"(?<![\w'’])([A-Za-zÀ-ÿ]{1,2}|les|une|des|aux|du|Les|Une|Des|Aux|Du) (?=[^ ])",
                lambda m: m.group(1) + N, t)
-    if body:
-        t = re.sub(r" ([^ ]+?)[ \t]*$", N + r"\1", t)  # [^ ] : \S exclurait les insécables
+    t = re.sub(r" ([:;?!])", N + r"\1", t)
     return t
 
 out, in_cta = [], False
