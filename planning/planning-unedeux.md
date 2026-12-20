@@ -1,6 +1,8 @@
 # une·deux — Planning éditorial
 
-**Cadence : 2 posts par jour.** Un socle quotidien (*Ce jour-là*) + un renfort d'une autre série. Total : **14 posts / semaine**.
+**Cadence :** un socle quotidien (*Ce jour-là*) + un renfort *Portraits* trois jours par semaine. Total : **10 posts / semaine**.
+
+*Les oubliés* et *L'arrêt de jeu* sont en pause : leurs créneaux sont libres pour l'instant.
 
 ---
 
@@ -8,29 +10,25 @@
 
 | Jour | Post 1 — socle | Post 2 — renfort | Format renfort |
 |------|----------------|------------------|----------------|
-| Lundi | Ce jour-là | Les oubliés | Carrousel 3:4 |
+| Lundi | Ce jour-là | — | — |
 | Mardi | Ce jour-là | Portraits | Carrousel 3:4 |
-| Mercredi | Ce jour-là | L'arrêt de jeu | Carrousel 3:4 |
-| Jeudi | Ce jour-là | Les oubliés | Carrousel 3:4 |
+| Mercredi | Ce jour-là | — | — |
+| Jeudi | Ce jour-là | — | — |
 | Vendredi | Ce jour-là | Portraits | Carrousel 3:4 |
-| Samedi | Ce jour-là | L'arrêt de jeu | Carrousel 3:4 |
+| Samedi | Ce jour-là | — | — |
 | Dimanche | Ce jour-là | Portraits | Carrousel 3:4 |
 
 ### Répartition hebdomadaire des renforts
 - **Portraits — 3×** (mardi, vendredi, dimanche) : jours à forte audience.
-- **Les oubliés — 2×** (lundi, jeudi).
-- **L'arrêt de jeu — 2×** (mercredi, samedi) : jours où l'audience prend le temps de lire les carrousels longs.
 
 ---
 
-## Les 4 séries
+## Les séries
 
 | Série | Hashtag | Angle | Émotion | Format | Signature visuelle |
 |-------|---------|-------|---------|--------|--------------------|
 | **Ce jour-là** | `#cejourla` | Éphéméride calendaire | nostalgie / surprise | Carrousel 3:4 | Ocre · sépia chaud |
-| **Les oubliés** | `#lesoubliés` | Effacés de l'histoire, injustices | injustice / révélation | Carrousel 3:4 | Vert · N&B froid |
 | **Portraits** | `#portraits` | Parcours d'un joueur par l'angle méconnu | fierté / admiration | Carrousel 3:4 | N&B studio · titre vertical |
-| **L'arrêt de jeu** | `#arretdejeu` | Enquête/hypothèse sur une question foot | curiosité / révélation | Carrousel 3:4 | Rouille · légère surimpression média |
 
 ---
 
@@ -43,7 +41,7 @@ Pendant la fenêtre Mondial, la règle **« publication 1–3 h avant le coup d'
 ## Tenir le rythme
 
 - **Banque d'éphémérides pré-validée** : un fichier daté, faits vérifiés à l'avance, pour le socle quotidien *Ce jour-là* (la série la plus exigeante en sourcing).
-- **Batch week-end** : les renforts Portraits / Oubliés / L'arrêt de jeu ne sont pas liés à une date précise, ils peuvent être produits en avance.
+- **Batch week-end** : les renforts Portraits ne sont pas liés à une date précise, ils peuvent être produits en avance.
 
 ---
 
