@@ -8,7 +8,7 @@
 
 ## Planning hebdomadaire
 
-| Jour | Post 1 — socle | Post 2 — renfort | Format renfort |
+| Jour | Post 1 — socle (reel 9:16, voix off) | Post 2 — renfort | Format renfort |
 |------|----------------|------------------|----------------|
 | Lundi | Ce jour-là | Le foot dans le rétro | Reel 9:16 (voix off) |
 | Mardi | Ce jour-là | Portraits | Carrousel 3:4 |
@@ -28,9 +28,9 @@
 
 | Série | Hashtag | Angle | Émotion | Format | Signature visuelle |
 |-------|---------|-------|---------|--------|--------------------|
-| **Ce jour-là** | `#cejourla` | Éphéméride calendaire | nostalgie / surprise | Carrousel 3:4 | Ocre · sépia chaud |
+| **Ce jour-là** | `#cejourla` | Éphéméride calendaire | nostalgie / surprise | Reel 9:16, voix off | Ocre · sépia chaud |
 | **Portraits** | `#portraits` | Parcours d'un joueur par l'angle méconnu | fierté / admiration | Carrousel 3:4 | N&B studio · titre vertical |
-| **Le foot dans le rétro** | à définir | Une histoire du passé qui éclaire l'actualité | nostalgie / mise en perspective | Reel 9:16, voix off | Bordeaux · images d'archives |
+| **Le foot dans le rétro** | `#lefootdansleretro` | Une histoire du passé qui éclaire l'actualité | nostalgie / mise en perspective | Reel 9:16, voix off | Bordeaux · images d'archives |
 
 ---
 
