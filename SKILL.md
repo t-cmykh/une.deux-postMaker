@@ -1251,7 +1251,7 @@ Hashtags : série (#lesouscotés, #undestinparjour, #lachutedesgéants, #ledéba
 ### Les 4 séries (modèle éditeur — voir `planning/planning-unedeux.md`)
 - **Ce jour-là** · `#cejourla` — éphéméride calendaire (socle quotidien). Carrousel 3:4, ocre / sépia chaud.
 - **Les oubliés** · `#lesoubliés` — effacés de l'histoire, injustices. Carrousel 3:4, vert / N&B froid.
-- **Portraits** · `#portraits` — parcours d'un joueur par l'angle méconnu. Reel 9:16, N&B studio.
+- **Portraits** · `#portraits` — parcours d'un joueur par l'angle méconnu. Carrousel 3:4, N&B studio.
 - **L'arrêt de jeu** · `#arretdejeu` — mode enquête/hypothèse : on pose une question foot (« pourquoi les Bleus ne rejouent plus en rouge ? ») et on aligne les faits, sans jamais donner de réponse tranchée — on relance plutôt qu'on referme. **Livrable et workflow spécifiques, différents des 3 autres séries : voir « Format spécifique — série L'arrêt de jeu » plus haut** (article Markdown 10 slides + légende, branche `arrets-de-jeu`, jamais de `script.json` ni de prompts photo séparés).
 
 Scénarios, prompts photo et légendes déclinés par série dans
