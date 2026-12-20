@@ -32,6 +32,18 @@ mauvaises images.
 
 Langue : tout échange avec Thomas se fait en français.
 
+## Dans la rédaction à 19 agents
+
+Depuis le 20 décembre 2026, ce skill est aussi la recette de la rédaction
+`t-cmykh/une-deux-redaction`, qui le répartit entre ses agents sans le
+recopier (section « Production d'un Portraits » de son `CLAUDE.md`) :
+§1 → Rédacteur Portraits, Secrétaire de rédaction et Vérificateur (le texte
+vient alors de la copie vérifiée du dossier `travail/`, pas d'un brouillon
+Gmail audité) ; §2 à §5 → Iconographe, en trois appels séparés par les deux
+validations de Thomas ; §6 → Maquettiste ; §7 → session principale.
+Le dossier de travail `$W` y est `travail/AAAA-MM-JJ/portraits/images/`.
+Toute modification de ce skill vaut pour les deux usages.
+
 Scripts du skill : `.claude/skills/une-deux-portraits/scripts/` (noté
 `$SK` ci-dessous). Travailler dans le dossier scratchpad de la session (noté
 `$W`), jamais dans le dépôt : images, scripts batch et ZIP sont des
