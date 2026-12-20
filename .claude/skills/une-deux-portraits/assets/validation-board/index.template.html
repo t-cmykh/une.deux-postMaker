@@ -58,7 +58,7 @@ list.innerHTML=slides.map(([t,s],i)=>`
 <section class="row" id="r${pad(i)}">
  <div class="top"><h2>${s.split(' ·')[0]} — ${t}</h2><p>${s.includes('·')?s.split('· ')[1]:''}</p></div>
  <div class="pair">
-  <figure><img src="img/src${pad(i)}.jpg" alt="Photo d'origine, slide ${i+1}" data-i="${i}"><figcaption>Image de base</figcaption></figure>
+  <figure><img src="img/src${pad(i)}.jpg?v=__V__" alt="Photo d'origine, slide ${i+1}" data-i="${i}"><figcaption>Image de base</figcaption></figure>
   <figure><img src="img/gen${pad(i)}.jpg?v=__V__" alt="Image générée, slide ${i+1}" data-i="${i}"><figcaption>Générée · Nano Banana Pro</figcaption></figure>
  </div>
  <div class="act">
@@ -78,11 +78,12 @@ function paint(){
     if(d.status==='ok')k++; if(d.status==='regen')r++;});
   nok.textContent=k; nre.textContent=r; nwait.textContent=slides.length-k-r;
 }
+const POST='__POST__';
 async function save(id){
   const s=document.getElementById('s'+id);
   if(!db){s.textContent='Non enregistré (hors ligne) — utilise « Copier le récap »';return;}
   s.textContent='Enregistrement…';
-  try{await db.doc('decisions/s'+id).set({slide:+id,status:st[id].status||'',note:st[id].note||'',at:new Date().toLocaleString('fr-FR')});s.textContent='Enregistré';}
+  try{await db.doc('decisions/'+POST+'_s'+id).set({post:POST,slide:+id,status:st[id].status||'',note:st[id].note||'',at:new Date().toLocaleString('fr-FR')});s.textContent='Enregistré';}
   catch(e){s.textContent='Échec de l’enregistrement';}
 }
 list.addEventListener('click',e=>{
@@ -90,7 +91,7 @@ list.addEventListener('click',e=>{
     const want=b.classList.contains('v')?'ok':'regen';
     st[id].status=st[id].status===want?'':want; st[id].note=document.getElementById('n'+id).value; paint(); save(id); return;}
   const im=e.target.closest('img'); if(im){const i=+im.dataset.i;
-    zoom.innerHTML=`<img src="img/src${pad(i)}.jpg" alt=""><img src="img/gen${pad(i)}.jpg?v=__V__" alt="">`; zoom.classList.add('on');}
+    zoom.innerHTML=`<img src="img/src${pad(i)}.jpg?v=__V__" alt=""><img src="img/gen${pad(i)}.jpg?v=__V__" alt="">`; zoom.classList.add('on');}
 });
 const timers={};
 list.addEventListener('input',e=>{const t=e.target; if(t.tagName!=='TEXTAREA')return; const id=t.id.slice(1);
@@ -106,7 +107,7 @@ addEventListener('claude:export',e=>e.detail.setRows('#list',slides.map(([t],i)=
 paint();
 (async()=>{
   db=await window.claude?.use?.('db')||null; if(!db)return;
-  db.collection('decisions').onSnapshot(q=>{q.docs.forEach(d=>{const v=d.data(),id=pad(v.slide-1);st[id]={status:v.status,note:v.note};});paint();},()=>{});
+  db.collection('decisions').onSnapshot(q=>{q.docs.forEach(d=>{const v=d.data();if(v.post!==POST)return;const id=pad(v.slide-1);st[id]={status:v.status,note:v.note};});paint();},()=>{});
 })();
 }
 </script>

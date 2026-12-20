@@ -40,7 +40,8 @@ recopier (section « Production d'un Portraits » de son `CLAUDE.md`) :
 §1 → Rédacteur Portraits, Secrétaire de rédaction et Vérificateur (le texte
 vient alors de la copie vérifiée du dossier `travail/`, pas d'un brouillon
 Gmail audité) ; §2 à §5 → Iconographe, en trois appels séparés par les deux
-validations de Thomas ; §6 → Maquettiste ; §7 → session principale.
+validations de Thomas (planche de contrôle = l'artefact permanent du
+§5) ; §6 → Maquettiste ; §7 → session principale.
 Le dossier de travail `$W` y est `travail/AAAA-MM-JJ/portraits/images/`.
 Toute modification de ce skill vaut pour les deux usages.
 
@@ -140,25 +141,51 @@ puis lire `sNN_cmp.jpg` et `sNN_edges.jpg` avec Read.
 Thomas valide chaque image générée sur une page côte à côte « image de base |
 image générée », avec boutons **Valider / À régénérer** et une note.
 
+**Un seul artefact de contrôle, mis à jour à chaque post — ne jamais en créer
+un nouveau** (demande de Thomas, 20 décembre 2026). Artefact permanent :
+slug `c164924a-f4ec-4b69-8219-54a5beb0946c`
+(https://claude.ai/artifact/Qt6bhJqatPa62z4pAtp2gB). Chaque post le
+republie avec ses propres images et prend le titre « Validation Higgsfield —
+<Prénom Nom> » ; Thomas garde toujours le même lien. Les décisions sont
+rangées par post dans la collection `decisions` (docs `<POST>_sNN`, champ
+`post`) : la page n'affiche que celles du post en cours, l'historique des
+posts précédents reste en base sans polluer la planche.
+
+**Exemple de référence (ne jamais le republier ni le modifier)** : la
+planche Patrick Battiston, slug `6f086a30-4809-4479-b7df-28c7fa35f553`
+(https://claude.ai/artifact/EiEAzEyLUyYENY2Z9Td6Sv), 9 images validées. Copie
+des images dans `assets/exemples/battiston/img/` (`srcNN.jpg` = photo de
+base, `genNN.jpg` = rendu validé) : c'est le rendu attendu (magazine papier
+vieilli, pliures, grain, couleurs passées, joueur fidèle à la photo).
+
 1. Écrire `$W/board_slides.json` :
    `[{"title": "<titre slide>", "src": "$W/src/s01.jpg", "gen": "$W/gen/s01.png"}, …]`
    (9 entrées ; `"tag": "nouvelle version"` sur une slide régénérée).
-2. `python3 -I $SK/build_board.py $W/board_slides.json $W/board "<Prénom Nom>" 1`
+2. `python3 -I $SK/build_board.py $W/board_slides.json $W/board "<Prénom Nom>" 1 <POST>`
+   — `POST` = `AAAA-MM-JJ-<nom>` (date de publication + nom de famille sans
+   accent, ex. `2026-12-21-mertesacker`) ; par défaut le script le calcule
+   avec la date du jour. Garder le même `POST` pour toutes les versions d'un
+   même post.
 3. Artefact (lire `guide` topic pages une fois par session si pas fait) :
-   `publish_files` avec `index.html` + les 18 images `img/srcNN.jpg`,
-   `img/genNN.jpg` (title « Validation Higgsfield — <Prénom Nom> », icon
-   checklist), puis `declare_capabilities` `{"db": {}}`. Donner le lien à
-   Thomas et **attendre**.
-4. Lire les décisions : `db_list` collection `decisions` (docs `sNN` :
-   `status` `ok` | `regen` | `""`, `note`). Thomas peut aussi coller le récap
-   texte (« Slide N : VALIDÉE / À RÉGÉNÉRER — note ») : les deux font foi.
+   `get_artifact` sur le slug permanent pour lire sa version live, puis
+   `publish_files` **avec ce slug** et `base_version` = cette version,
+   `mode: "replace"`, `index.html` + les 18 images `img/srcNN.jpg`,
+   `img/genNN.jpg` du post, `title` « Validation Higgsfield — <Prénom Nom> »
+   (mode replace retire les images du post précédent). Si la capacité db
+   n'est plus déclarée (`read_declaration`), `declare_capabilities`
+   `{"db": {}}`. Donner le lien à Thomas et **attendre**.
+4. Lire les décisions : `db_list` collection `decisions`, ne garder que les
+   docs dont `post` = le POST en cours (`<POST>_sNN` : `status` `ok` |
+   `regen` | `""`, `note`). Thomas peut aussi coller le récap texte
+   (« Slide N : VALIDÉE / À RÉGÉNÉRER — note ») : les deux font foi.
 5. Pour chaque `regen` : relancer la génération (même prompt, même media_id ;
    si la note demande autre chose — garder un élément, autre cadrage — adapter
    la source, jamais le prompt), refaire §4, puis reconstruire la planche avec
-   `tag: "nouvelle version"` et VERSION+1, republier (`publish_files` patch :
-   `index.html` + les `img/genNN.jpg` changés, `base_version` = dernière
-   version) et remettre ces décisions en attente (`db_write` op `update`
-   `{status:"", note:""}` avec `ifVersion`). Recommencer jusqu'à 9 validées.
+   `tag: "nouvelle version"`, VERSION+1 et **le même POST**, republier sur le
+   même slug (`publish_files` patch : `index.html` + les `img/genNN.jpg`
+   changés, `base_version` = dernière version) et remettre ces décisions en
+   attente (`db_write` op `update` sur `<POST>_sNN` `{status:"", note:""}`
+   avec `ifVersion`). Recommencer jusqu'à 9 validées.
 
 ## 6. Slides avec l'éditeur de séries
 
