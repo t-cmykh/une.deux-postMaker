@@ -146,7 +146,34 @@ Registre fierté/admiration, jamais injustice/oubli (ça reste le registre de
 « Les oubliés »). Longueur cible identique à Ce jour-là (80-250 mots,
 jusqu'à 400 pour un parcours vraiment complexe).
 
-**Exemple (Claudio Ranieri) :**
+**Mise en forme Instagram exigée par Thomas (20 décembre 2026, fait foi
+sur tout ce qui précède et sur l'exemple Ranieri ci-dessous)** :
+- 1re ligne : `PORTRAITS - Prénom Nom` (tiret simple), puis une ligne vide ;
+- le texte suit, **paragraphes collés** (un simple retour à la ligne entre
+  eux, aucune ligne vide), question finale comprise ;
+- **pas de bloc « SOURCES PRINCIPALES »** sur Instagram (le bloc 5 ci-dessus
+  ne s'applique plus ; les sources restent dans les fichiers de travail) ;
+- une ligne vide, `@une.deux`, une ligne vide, les deux lignes `.` `.`, une
+  ligne vide, les hashtags.
+
+Exemple validé (Per Mertesacker) :
+```
+PORTRAITS - Per Mertesacker
+
+Pendant sa dernière saison de joueur, Per Mertesacker a dit au Spiegel : « … »
+Il a été champion du monde avec l'Allemagne. En mai 2017, …
+Au Spiegel, il a aussi décrit ce qu'était devenu son métier : « … ». …
+Tu aurais deviné, en le voyant jouer, ce qu'il vivait avant chaque match ?
+
+@une.deux
+
+.
+.
+
+#portraits #mertesacker #arsenal #mannschaft #unedeux
+```
+
+**Ancien exemple, contenu seulement (Claudio Ranieri) :**
 ```
 30 ans séparent son premier poste d'entraîneur de son plus grand titre.
 
