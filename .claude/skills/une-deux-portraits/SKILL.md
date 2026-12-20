@@ -77,6 +77,21 @@ intermédiaires. Lancer les scripts Python avec `python3 -I`.
    ```
    Mettre aussi ce texte dans la slide 10 du brouillon si Thomas le demande.
 
+### Écriture : des phrases complètes (règle de Thomas, 20 décembre 2026)
+
+Le corps des slides et la phrase récap du CTA s'écrivent en **phrases
+complètes**, avec sujet et verbe. Interdit : les fragments nominaux et les
+phrases hachées façon dépêche — « 2006. Demi-finale de Coupe du monde. »,
+« Mai 2017, finale de FA Cup contre Chelsea. », « Per Mertesacker. » en
+ouverture, « Sur l'après-carrière : « … » », une signature « Prénom Nom, au
+Journal, en 2018. » seule sur sa ligne. On écrit plutôt « En 2006,
+l'Allemagne perd sa demi-finale… », « Le 27 mai 2017, Arsenal joue la finale
+de la FA Cup contre Chelsea. ». Une citation s'introduit par une phrase qui a
+son verbe (« Il le raconte au Spiegel en 2018 : « … » »). Les **titres**
+restent des titres courts, mais sans enchaînement de bribes séparées par des
+points. Le modèle Battiston date d'avant cette règle : il en contient
+(« Patrick Battiston. Défenseur lorrain… ») et ne fait pas foi sur ce point.
+
 ## 2. Photos sources (Getty) → validation Thomas
 
 - Une photo **du joueur** par slide 1-9, qui illustre la slide (club / époque /
@@ -250,6 +265,20 @@ mots avec des espaces insécables :
    `Paris contre Châteauroux.`.
 3. Les insécables ne fonctionnent qu'avec `export_carousel.js` (il patche le
    découpage des mots dans la page, sans toucher au fichier du dépôt).
+4. **Pas de retour à la ligne en milieu de phrase sans justification** (règle
+   de Thomas, 20 décembre 2026). Dans le corps, une ligne ne s'arrête avant
+   le bord que si la phrase est finie ; en milieu de phrase, elle va jusqu'au
+   bord de la colonne. Seule justification admise : ne pas séparer un nom
+   propre, une date, un nombre et son unité, ou un mot court du suivant. Donc,
+   dans `groupes.txt`, pour le corps, uniquement des groupes de 2 à 3 mots de
+   ce type (« Arsène Wenger », « 27 mai 2017 », « 37 minutes ») — jamais un
+   long groupe (« de l'académie d'Arsenal, en 2018, ») qui renvoie la ligne
+   trop tôt. Les coupures choisies restent libres dans les **titres**. Au
+   contrôle, relire chaque ligne de corps : une ligne visiblement courte
+   suivie de la suite de la même phrase est un défaut à corriger (retirer ou
+   raccourcir le groupe en cause). Le `groupes.txt` du modèle Battiston date
+   d'avant cette règle (« France-RFA à Séville. », « Coupe du monde, ») et
+   ne fait pas foi sur ce point.
 
 ### Export
 
