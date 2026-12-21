@@ -1043,8 +1043,8 @@ composite, sans header ni texte) — le seul livrable valide est le fichier
 issu de `npm run render` (dans `renders/`) **après concat du CTA**. Si le
 render n'a pas tourné ou a échoué, ne rien livrer et signaler le blocage.
 
-**Livraison : uniquement par commit/push Git sur `ce-jour-là`, plus de
-Google Drive.** Retiré le 12 août 2026 (demande explicite de Thomas — le
+**Livraison de la vidéo : uniquement par commit/push Git sur `ce-jour-là`,
+jamais la vidéo sur Google Drive.** Retiré le 12 août 2026 (demande explicite de Thomas — le
 chemin d'upload Drive échouait de façon récurrente : limite de taille sur
 `create_file` en base64 sans téléversement résumable, puis plus
 récemment des refus d'autorisation systématiques sur le connecteur pour
@@ -1060,6 +1060,35 @@ Committer le dossier du projet — **`assets/` exclu depuis le 12 août
 (jamais fusionnée dans `main`). Le message de livraison à Thomas doit
 pointer vers le chemin du fichier sur cette branche (ex. « Reel livré :
 `<date>/reel-final.mp4` sur la branche ce-jour-là »).
+
+**Dossier Drive de livraison — tout sauf la vidéo (règle de Thomas,
+21 décembre 2026, séries « Ce jour-là » ET « Le foot dans le rétro »).**
+Même rangement que toutes les livraisons une·deux : dans le dossier partagé
+`une.deux` (Drive) → `Livraisons` → `AAAA-MM mois` (ex. `2026-12 décembre`,
+le créer s'il n'existe pas) → `AAAA-MM-JJ · Ce jour-là · <sujet>` ou
+`AAAA-MM-JJ · Le foot dans le rétro · <sujet>` (date du post ; sujet court,
+ex. `Charlton 7-6 Huddersfield`) → sous-dossier `Instagram/`, qui contient :
+- `Couverture.jpg` : une frame extraite de `reel-final.mp4` (titre
+  pleinement révélé en style Fixe, première carte en Karaoké), JPEG
+  qualité 95 (`ffmpeg -ss <t> -i reel-final.mp4 -frames:v 1 -q:v 1`) ;
+- `Légende.txt` : la légende du post, texte brut prêt à copier-coller,
+  si le brouillon « POST DU JOUR » en contient une (sinon, ne pas en
+  inventer : le dire dans le message de livraison) ;
+- `Où trouver la vidéo.txt` : le chemin `<date>/reel-final.mp4` sur la
+  branche `ce-jour-là` et le lien GitHub direct
+  (`https://github.com/t-cmykh/une.deux-postMaker/blob/ce-jour-l%C3%A0/<date>/reel-final.mp4`),
+  avec le hash du commit de livraison.
+**La vidéo elle-même ne va jamais sur Drive** : le connecteur refuse tout
+fichier au-delà d'environ 7,5 Mo par envoi, un reel pèse ~30 Mo, et
+Thomas a exclu toute copie compressée (option retenue le 21/12/2026 :
+vidéo pleine qualité sur Git seulement, tout le reste sur Drive). Envoi avec
+`create_file` du connecteur Google Drive, `disableConversionToGoogleType:
+true`, fichiers passés par référence `sha256:<hash>:<chemin absolu>`. Ce
+dépôt Drive se fait **après** le commit/push Git (le lien et le hash en
+dépendent). Si le connecteur Drive échoue, la livraison Git reste valide :
+le signaler à Thomas dans le message de livraison plutôt que de bloquer.
+Le message de livraison donne les deux : le chemin Git du reel et le lien
+du dossier Drive.
 
 **Pourquoi exclure `assets/`** : `composite.mp4`/`audio.m4a` (§2) sont des
 fichiers intermédiaires reproductibles, jamais le livrable (rappel
