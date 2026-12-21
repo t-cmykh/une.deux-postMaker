@@ -28,12 +28,13 @@ for q in queries:
         html = subprocess.run(['curl', '-s', '-m', '30', '-A', 'Mozilla/5.0', url],
                               capture_output=True, text=True).stdout
         hits = 0
-        for m in re.finditer(r'\{"altText":.*?"videoTemplateDimensions":null\}', html):
+        # raw_decode lit l'objet JSON entier, quel que soit son dernier champ
+        for m in re.finditer(r'\{"altText":', html):
             try:
-                a = json.loads(m.group(0))
+                a, _ = json.JSONDecoder().raw_decode(html, m.start())
             except Exception:
                 continue
-            if a.get('assetType') != 'image':
+            if a.get('assetType') != 'image' or not a.get('id') or not a.get('thumbUrl'):
                 continue
             hits += 1
             found[a['id']] = dict(id=a['id'], date=(a.get('dateCreated') or '').strip(),
