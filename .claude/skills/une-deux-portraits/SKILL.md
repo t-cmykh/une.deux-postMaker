@@ -315,12 +315,11 @@ partagé `une.deux` → `Livraisons` → `AAAA-MM mois` (ex. `2026-12 décembre`
 `AAAA-MM-JJ · Série · Sujet` (ex. `2026-12-21 · Portraits · Per Mertesacker`),
 avec un sous-dossier par plateforme :
 - `Instagram/` : `01.png` … `09.png`, `10-cta.png`, `Légende Instagram.txt` ;
-- `Facebook/` : `Image.png` (l'image Higgsfield choisie), `Texte Facebook.txt`.
+- `Facebook/` : `Image.jpg` (l'image Higgsfield choisie, convertie en JPEG qualité 95 sans sous-échantillonnage, mêmes dimensions — décision de Thomas, 21/12/2026), `Texte Facebook.txt`.
 Les textes sont en `.txt` brut, prêts à copier-coller. Envoi avec
 `create_file` du connecteur Drive (`disableConversionToGoogleType: true`) ;
-limite d'environ 7,5 Mo par fichier : une image Higgsfield en 2K peut la
-dépasser (voir la décision de Thomas dans le registre pour le format à
-utiliser).
+limite d'environ 7,5 Mo par fichier : une image Higgsfield 2K en PNG la
+dépasse, d'où le JPEG (un zip ne réduit pas un PNG).
 
 ## Pièges connus
 
