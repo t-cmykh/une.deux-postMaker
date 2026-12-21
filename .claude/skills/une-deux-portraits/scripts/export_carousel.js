@@ -36,6 +36,9 @@ const dark = arg('dark');
     const re = (fn, a, b) => { const src = fn.toString(); if (!src.includes(a)) throw new Error('patch miss: ' + a); return src.split(a).join(b); };
     window.eval(re(extractGreenWords, 'part.trim().split(/\\s+/)', 'part.trim().split(/ +/)'));
     window.eval(re(wrapBody, 'para.split(/\\s+/)', 'para.split(/ +/)'));
+    // Seul le CTA appelle wrapBody sans limite : l'éditeur coupe alors à 4 lignes et
+    // la phrase signature disparaît (Bergomi, 21/12/2026). 7 lignes tiennent avant le filet.
+    window.eval(re(wrapBody, 'maxLines||4', 'maxLines||7'));
     window.eval(re(wrapAtSize, 'para.split(/\\s+/)', 'para.split(/ +/)'));
     window.eval(re(drawPortraitCover, 'state.title.trim().split(/\\s+/)', 'state.title.trim().split(/ +/)'));
   });
@@ -54,6 +57,9 @@ const dark = arg('dark');
     cta: batchCta && batchCta.title, dark: state.dark,
     titres: batchSlides.map(s => s.title.replace(/\u00a0/g, '_')) }))));
   await p.evaluate(() => document.fonts.ready);
+  // Le CTA doit être rendu en entier : on arrête l'export plutôt que de couper sa fin.
+  const nCta = await p.evaluate(() => batchCta ? wrapBody(ctx, batchCta.body, 1080 - 50 - 120 - 120, 99).length : 0);
+  if (nCta > 7) throw new Error('CTA trop long : ' + nCta + ' lignes (7 au maximum), à raccourcir');
   const [dl] = await Promise.all([p.waitForEvent('download', { timeout: 180000 }), p.click('#b_batch_export')]);
   await dl.saveAs(out);
   console.log(await p.textContent('#batch_progress'), '->', out);
