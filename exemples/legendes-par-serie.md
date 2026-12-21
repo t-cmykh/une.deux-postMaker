@@ -197,6 +197,83 @@ SOURCES PRINCIPALES
 #portraits #ranieri #leicester #premierleague #unedeux
 ```
 
+**Facebook — règle de conversion exigée par Thomas (21 décembre 2026)** :
+la publication Facebook d'un Portrait n'est pas un carrousel. C'est **une
+seule image Higgsfield du joueur + un long texte**.
+- **Image** : une des images Higgsfield déjà validées pour le carrousel
+  (aucune nouvelle génération, donc aucun crédit), choisie pour coller à la
+  scène d'ouverture du texte ; sans le texte des slides.
+- **Texte**, dans le style du modèle Déhu ci-dessous :
+  - ouverture sur une **scène datée et située** (« 29 mai 2004, Stade de
+    France. ») qui pose le paradoxe en quelques phrases courtes ;
+  - une ligne d'identité sèche (« Frédéric Déhu est défenseur central. ») ;
+  - puis le récit **chronologique**, une idée par paragraphe, paragraphes
+    très courts (souvent une phrase) séparés par une ligne vide ;
+  - phrases courtes ; les chutes nominales du modèle (« Avec le maillot de
+    l'OM. ») sont admises ici, c'est le rythme du format ;
+  - la scène d'ouverture revient au cœur du récit, racontée en entier ;
+  - quand deux versions d'un fait existent, les donner toutes les deux,
+    chacune attribuée à celui qui la porte ;
+  - fin : rappel sec des faits qui comptent, puis une phrase de portée sur
+    le joueur ;
+  - dernière ligne : `⚽ Partage à quelqu'un qui …` (un souvenir précis lié
+    au joueur) — remplace la question souvenir sur Facebook ;
+  - pas de titre, pas de hashtags, pas de sources, pas de `@une.deux` ;
+  - longueur : environ 350 à 450 mots.
+- Le texte peut aller au-delà du carrousel, mais **chaque fait passe par le
+  Vérificateur** (trois sources, règle 4) avant le BAT.
+
+Modèle de style (texte de Thomas, Frédéric Déhu) :
+```
+29 mai 2004, Stade de France. Le capitaine du PSG soulève la Coupe de France sous les sifflets d'une partie de ses propres supporters. Il pleure. Deux ans plus tard, il retrouve le PSG en finale. Avec le maillot de l'OM.
+
+Frédéric Déhu est défenseur central.
+
+En 1998, il est champion de France avec Lens. C'est le seul titre de champion de l'histoire du club.
+
+À l'été 1999, il quitte Lens pour le Barça de Louis van Gaal. Dans le vestiaire : Guardiola, Figo, Rivaldo, Kluivert.
+
+Il joue peu. Au bout d'une saison, le club le laisse partir.
+
+Il a 27 ans et tout à reprendre ailleurs.
+
+En 2000, il revient en France, au PSG. Il y reste quatre saisons. Et le brassard finit sur son bras.
+
+Le défenseur que Barcelone avait laissé partir devient le capitaine de Paris.
+
+Mai 2004. La presse l'écrit : en fin de contrat, il n'a toujours pas prolongé à Paris. Et l'OM négocie.
+
+29 mai 2004, Stade de France. Finale de la Coupe de France. Paris bat Châteauroux 1-0, but de Pauleta.
+
+Le capitaine reçoit la Coupe.
+
+Une partie des supporters parisiens le siffle.
+
+Il la soulève les larmes aux yeux.
+
+Deux versions de ce départ existent encore.
+
+La sienne : Paris ne lui proposait de rester qu'avec un salaire en baisse. Il le racontait déjà à l'époque, et il le redira dix ans plus tard dans So Foot.
+
+Celle de son entraîneur, Vahid Halilhodžić : c'est le joueur qui en voulait davantage.
+
+Il signe à l'OM.
+
+29 avril 2006, Stade de France. Finale de la Coupe de France.
+
+Déhu est titulaire en défense. Avec l'OM. Contre Paris.
+
+Le PSG gagne 2-1.
+
+Lens n'a été champion de France qu'une fois, en 1998. Il était dans l'effectif.
+
+Paris a gagné la Coupe de France 2004. C'est lui qui portait le brassard.
+
+Il a pleuré avec la Coupe dans les mains. Puis il a choisi sa route, et il l'a assumée.
+
+⚽ Partage à quelqu'un qui se souvient des larmes de Déhu au Stade de France.
+```
+
 > Reel : la légende reste courte et autonome, elle ne reprend pas le texte du reel verbatim.
 
 ---
