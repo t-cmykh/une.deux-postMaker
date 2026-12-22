@@ -149,8 +149,9 @@ jusqu'à 400 pour un parcours vraiment complexe).
 **Mise en forme Instagram exigée par Thomas (20 décembre 2026, fait foi
 sur tout ce qui précède et sur l'exemple Ranieri ci-dessous)** :
 - 1re ligne : `PORTRAITS - Prénom Nom` (tiret simple), puis une ligne vide ;
-- le texte suit, **paragraphes collés** (un simple retour à la ligne entre
-  eux, aucune ligne vide), question finale comprise ;
+- le texte suit, **une ligne vide entre chaque paragraphe**, question finale
+  comprise (demande de Thomas, 22 décembre 2026 ; remplace les paragraphes
+  collés) ;
 - **pas de bloc « SOURCES PRINCIPALES »** sur Instagram (le bloc 5 ci-dessus
   ne s'applique plus ; les sources restent dans les fichiers de travail) ;
 - une ligne vide, `@une.deux`, une ligne vide, les deux lignes `.` `.`, une
@@ -161,8 +162,11 @@ Exemple validé (Per Mertesacker) :
 PORTRAITS - Per Mertesacker
 
 Pendant sa dernière saison de joueur, Per Mertesacker a dit au Spiegel : « … »
+
 Il a été champion du monde avec l'Allemagne. En mai 2017, …
+
 Au Spiegel, il a aussi décrit ce qu'était devenu son métier : « … ». …
+
 Tu aurais deviné, en le voyant jouer, ce qu'il vivait avant chaque match ?
 
 @une.deux
