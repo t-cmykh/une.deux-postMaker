@@ -40,7 +40,7 @@ recopier (section « Production d'un Portraits » de son `CLAUDE.md`) :
 §1 → Rédacteur Portraits, Secrétaire de rédaction et Vérificateur (le texte
 vient alors de la copie vérifiée du dossier `travail/`, pas d'un brouillon
 Gmail audité) ; §2 à §5 → Iconographe, en trois appels séparés par les deux
-validations de Thomas (planche de contrôle = l'artefact permanent du
+validations de Thomas (planche de contrôle = l'onglet Validation du
 §5) ; §6 → Maquettiste ; §7 → session principale.
 Le dossier de travail `$W` y est `travail/AAAA-MM-JJ/portraits/images/`.
 Toute modification de ce skill vaut pour les deux usages.
@@ -156,15 +156,15 @@ puis lire `sNN_cmp.jpg` et `sNN_edges.jpg` avec Read.
 Thomas valide chaque image générée sur une page côte à côte « image de base |
 image générée », avec boutons **Valider / À régénérer** et une note.
 
-**Un seul artefact de contrôle, mis à jour à chaque post — ne jamais en créer
-un nouveau** (demande de Thomas, 20 décembre 2026). Artefact permanent :
-slug `c164924a-f4ec-4b69-8219-54a5beb0946c`
-(https://claude.ai/artifact/Qt6bhJqatPa62z4pAtp2gB). Chaque post le
-republie avec ses propres images et prend le titre « Validation Higgsfield —
-<Prénom Nom> » ; Thomas garde toujours le même lien. Les décisions sont
-rangées par post dans la collection `decisions` (docs `<POST>_sNN`, champ
-`post`) : la page n'affiche que celles du post en cours, l'historique des
-posts précédents reste en base sans polluer la planche.
+**La planche est l'onglet « Validation » de l'artefact « La rédaction
+une·deux »** (demande de Thomas, 22 décembre 2026), slug
+`4e8ce549-cc47-4475-8df5-ba18945eaf73`
+(https://claude.ai/artifact/AhauhXpmY2bmfKpWWRy49Q#validation). Ne jamais
+créer d'artefact par post. L'onglet lit `planche.json` et les images `img/` :
+on n'envoie que ces fichiers, jamais la page. Les décisions sont rangées par
+post dans la collection `decisions` (docs `<POST>_sNN`, champ `post`).
+L'ancienne planche séparée (`c164924a-f4ec-4b69-8219-54a5beb0946c`) n'est
+plus mise à jour ; elle garde les décisions des posts du 21 au 27 décembre.
 
 **Exemple de référence (ne jamais le republier ni le modifier)** : la
 planche Patrick Battiston, slug `6f086a30-4809-4479-b7df-28c7fa35f553`
@@ -185,23 +185,19 @@ Le carrousel final de cet exemple (sortie de l'éditeur de séries) est dans
    accent, ex. `2026-12-21-mertesacker`) ; par défaut le script le calcule
    avec la date du jour. Garder le même `POST` pour toutes les versions d'un
    même post.
-3. Artefact (lire `guide` topic pages une fois par session si pas fait) :
-   `get_artifact` sur le slug permanent pour lire sa version live, puis
-   `publish_files` **avec ce slug** et `base_version` = cette version,
-   `mode: "replace"`, `index.html` + les 18 images `img/srcNN.jpg`,
-   `img/genNN.jpg` du post, `title` « Validation Higgsfield — <Prénom Nom> »
-   (mode replace retire les images du post précédent). Si la capacité db
-   n'est plus déclarée (`read_declaration`), `declare_capabilities`
-   `{"db": {}}`. Donner le lien à Thomas et **attendre**.
-4. Lire les décisions : `db_list` collection `decisions`, ne garder que les
-   docs dont `post` = le POST en cours (`<POST>_sNN` : `status` `ok` |
+3. Artefact : `get_artifact` sur ce slug pour la version live, puis
+   `publish_files` en **mode patch** (jamais `replace`, qui effacerait la
+   page) avec `planche.json` + les 18 images `img/srcNN.jpg`, `img/genNN.jpg`.
+   Ne pas passer de `title`. Donner le lien à Thomas et **attendre**.
+4. Lire les décisions : `db_query` collection `decisions` avec
+   `post` = le POST en cours (`<POST>_sNN` : `status` `ok` |
    `regen` | `""`, `note`). Thomas peut aussi coller le récap texte
    (« Slide N : VALIDÉE / À RÉGÉNÉRER — note ») : les deux font foi.
 5. Pour chaque `regen` : relancer la génération (même prompt, même media_id ;
    si la note demande autre chose — garder un élément, autre cadrage — adapter
    la source, jamais le prompt), refaire §4, puis reconstruire la planche avec
    `tag: "nouvelle version"`, VERSION+1 et **le même POST**, republier sur le
-   même slug (`publish_files` patch : `index.html` + les `img/genNN.jpg`
+   même slug (`publish_files` patch : `planche.json` + les `img/genNN.jpg`
    changés, `base_version` = dernière version) et remettre ces décisions en
    attente (`db_write` op `update` sur `<POST>_sNN` `{status:"", note:""}`
    avec `ifVersion`). Recommencer jusqu'à 9 validées.
