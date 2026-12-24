@@ -170,7 +170,6 @@ SOURCES PRINCIPALES
 #portraits #ranieri #leicester #premierleague #unedeux
 ```
 
-> Reel : la légende reste courte et autonome, elle ne reprend pas le texte du reel verbatim.
 
 ---
 

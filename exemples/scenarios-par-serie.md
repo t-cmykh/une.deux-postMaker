@@ -3,7 +3,7 @@
 Grille narrative commune : **HOOK → TRANSITION → TEASE (libre) → CLIMAX → ACTION**.
 Règles prioritaires appliquées partout :
 - **Hook ultra-catchy** (familles curiosité / contrariant / chiffre absurde).
-- **Carrousel sans limite de slides** : le TEASE s'étend autant que le récit l'exige.
+- **Carrousel sans limite de slides** : le TEASE s'étend autant que le récit l'exige (exception : Portraits, 10 slides fixes, voir plus bas).
 - **CTA ouvert « série »** : la dernière slide annonce explicitement une suite.
 - **Reel : 90 secondes max.**
 - Une seule émotion par post. Métriques reines : sauvegardes + complétion.
@@ -38,21 +38,21 @@ Règles prioritaires appliquées partout :
 
 ---
 
-## Portraits — `#portraits` · Reel 9:16 (90 s max)
+## Portraits — `#portraits` · Carrousel 3:4 (10 slides, sans voix off)
 
-Structure reel (scènes), pas un carrousel. Chaque scène = 1 media + subs (2 lignes max).
+Carrousel de 10 slides : 9 slides photo + 1 slide CTA, 1080×1440, exportées
+par l'éditeur de séries. Pas de voix off. La recette fait foi pour le format,
+la mise en page et le gabarit du CTA : skill
+`.claude/skills/une-deux-portraits/` (sections 1 et 6). Décision du Directeur
+du 24/12/2026.
 
-| Scène | Fonction | Contenu |
+| Slide | Fonction | Contenu |
 |-------|----------|---------|
-| 1 | HOOK | Accroche sur l'angle méconnu, pas la gloire évidente. Ex : « Tout le monde connaît [joueur]. Personne ne connaît [le détail]. » |
-| 2 | CONTEXTE | Qui il est, situé rapidement, mais par l'angle choisi. |
-| 3 | EXPLOIT/RÉVÉLATION | Le moment ou le trait qui change le regard sur lui. |
-| 4 | DÉTAIL FOU | La relance : le fait que personne ne formule. |
-| 5 | CHUTE | Le payoff : ce qui fait sa singularité. CTA ouvert oralisé. |
-
-> **Durée** : ~5 scènes, viser 60–90 s. Ne jamais dépasser 1 min 30.
-> **CTA ouvert type (oralisé sur la dernière scène)** : « Et c'est pas le seul portrait. Le prochain arrive. »
-> Le reel a une valeur autonome — il ne recopie pas un carrousel.
+| S1 | HOOK | Couverture, titre seul. Accroche sur l'angle méconnu, pas la gloire évidente. Ex : « Tout le monde connaît [joueur]. Personne ne connaît [le détail]. » |
+| S2 | CONTEXTE | Qui il est, situé rapidement, mais par l'angle choisi. |
+| S3…S8 | EXPLOIT/RÉVÉLATION · DÉTAIL FOU | Le moment ou le trait qui change le regard sur lui, puis la relance : le fait que personne ne formule. |
+| S9 | CHUTE | Le payoff : ce qui fait sa singularité. |
+| S10 | ACTION | Slide CTA, sans photo, au format du skill (section 1, point 4). |
 
 ---
 

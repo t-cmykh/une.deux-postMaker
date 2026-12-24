@@ -9,15 +9,15 @@
 | Jour | Post 1 — socle | Post 2 — renfort | Format renfort |
 |------|----------------|------------------|----------------|
 | Lundi | Ce jour-là | Les oubliés | Carrousel 3:4 |
-| Mardi | Ce jour-là | Portraits | Reel 9:16 |
+| Mardi | Ce jour-là | Portraits | Carrousel 3:4 |
 | Mercredi | Ce jour-là | L'arrêt de jeu | Carrousel 3:4 |
 | Jeudi | Ce jour-là | Les oubliés | Carrousel 3:4 |
-| Vendredi | Ce jour-là | Portraits | Reel 9:16 |
+| Vendredi | Ce jour-là | Portraits | Carrousel 3:4 |
 | Samedi | Ce jour-là | L'arrêt de jeu | Carrousel 3:4 |
-| Dimanche | Ce jour-là | Portraits | Reel 9:16 |
+| Dimanche | Ce jour-là | Portraits | Carrousel 3:4 |
 
 ### Répartition hebdomadaire des renforts
-- **Portraits — 3×** (mardi, vendredi, dimanche) : jours à forte audience, seule série en reel, donc trafic froid maximal.
+- **Portraits — 3×** (mardi, vendredi, dimanche) : jours à forte audience. Format : carrousel 3:4 de 10 slides, sans voix off (décision du Directeur du 24/12/2026 ; recette : skill `.claude/skills/une-deux-portraits/`). Rythme à confirmer par le Directeur : la semaine de test du 21 au 27/12/2026 publie un Portraits par jour.
 - **Les oubliés — 2×** (lundi, jeudi).
 - **L'arrêt de jeu — 2×** (mercredi, samedi) : jours où l'audience prend le temps de lire les carrousels longs.
 
@@ -29,7 +29,7 @@
 |-------|---------|-------|---------|--------|--------------------|
 | **Ce jour-là** | `#cejourla` | Éphéméride calendaire | nostalgie / surprise | Carrousel 3:4 | Ocre · sépia chaud |
 | **Les oubliés** | `#lesoubliés` | Effacés de l'histoire, injustices | injustice / révélation | Carrousel 3:4 | Vert · N&B froid |
-| **Portraits** | `#portraits` | Parcours d'un joueur par l'angle méconnu | fierté / admiration | Reel 9:16 | N&B studio · titre vertical |
+| **Portraits** | `#portraits` | Parcours d'un joueur par l'angle méconnu | fierté / admiration | Carrousel 3:4, 10 slides, sans voix off | N&B studio · titre vertical |
 | **L'arrêt de jeu** | `#arretdejeu` | Enquête/hypothèse sur une question foot | curiosité / révélation | Carrousel 3:4 | Rouille · légère surimpression média |
 
 ---

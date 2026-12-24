@@ -39,10 +39,10 @@ Toujours finir par `No text.` · Jamais de noms de police.
 ---
 
 ## Portraits — `#portraits` (slides intérieures uniquement, PAS la cover)
-*Virage : N&B studio contrasté, registre fierté/admiration.*
+*Virage : N&B studio contrasté, registre fierté/admiration. Format : carrousel 3:4.*
 
 ```
-[NOM + NATIONALITÉ] wearing the [MAILLOT + ANNÉE], aged [ÂGE] at the time, in [ANNÉE]. [ACTION/ÉMOTION], strong character expression. Press photography, black and white, deep studio-like contrast, sharp directional light carving the features, shallow depth of field, fine film grain. Realistic photograph, not illustration. Portrait 9:16. No text.
+[NOM + NATIONALITÉ] wearing the [MAILLOT + ANNÉE], aged [ÂGE] at the time, in [ANNÉE]. [ACTION/ÉMOTION], strong character expression. Press photography, black and white, deep studio-like contrast, sharp directional light carving the features, shallow depth of field, fine film grain. Realistic photograph, not illustration. Portrait 3:4. No text.
 ```
 
 ---
